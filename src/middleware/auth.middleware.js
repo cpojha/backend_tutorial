@@ -26,3 +26,6 @@ const authenticate = (req, res, next) => {
     // we should never trust the frontend beacuse wo humare controll me nahi hai toh wo kuch bhi bhej sakta hai toh humko hamesha validation karna chahiye ki jo data humare controller me ja raha hai wo valid hai ya nahi.
 
     // for example, if we have a route for creating a new user, we can use a validation middleware to check if the required fields are present in the request body and if they are in the correct format before we create the user in the database. This helps to prevent errors and ensures that the data being stored in the database is valid.
+};
+
+export default authenticate;

@@ -10,6 +10,22 @@ const storage = multer.diskStorage({
     }
 });
 
+// check file type helper
+function checkFileType(file, cb) {
+    // Allowed ext
+    const filetypes = /jpeg|jpg|png|gif/;
+    // Check ext
+    const extname = filetypes.test(path.extname(file.originalname).toLowerCase());
+    // Check mime
+    const mimetype = filetypes.test(file.mimetype);
+
+    if (mimetype && extname) {
+        return cb(null, true);
+    } else {
+        cb('Error: Images Only!');
+    }
+}
+
 // init upload
 const upload = multer({
     storage: storage,
@@ -18,3 +34,5 @@ const upload = multer({
         checkFileType(file, cb);
     }
 }).single('myImage');
+
+export default upload;

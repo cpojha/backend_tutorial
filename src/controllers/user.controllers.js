@@ -36,7 +36,7 @@ const getUserById = (req, res) => {
     const user = users.find(u => u.id === userId);
     if (user) {
         res.status(200).json(user);
-    } else {src
+    } else {
         res.status(404).json({ reason: 'User not found' });    
     } 
     console.log('Get user by id is used');

@@ -14,3 +14,6 @@ const errorHandler = (err, req, res, next) => {
 
 // user ke pass 500 error aayega toh wo error handling middleware ke through client ko response bhejega ki kuch galat ho gaya hai aur wo error message client ko dikhayega.
 
+
+export default errorHandler;
+

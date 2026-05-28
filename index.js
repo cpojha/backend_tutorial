@@ -2,6 +2,8 @@
 
 import express from "express";
 import userRoutes from './src/routes/user.routes.js';
+import authRoutes from './src/routes/auth.routes.js';
+import errorHandler from './src/middleware/error.middleware.js';
 
 // import cors
 
@@ -9,6 +11,9 @@ import cors from 'cors';
 //import limiter from './middleware/ratelimit.js';
 
 const app = express();
+
+// parse json request body
+app.use(express.json());
 
 // use cors with configuration
 app.use(cors({
@@ -48,6 +53,10 @@ app.use(cors({
 // }
 
 app.use('/users', userRoutes);
+app.use('/auth', authRoutes);
+
+// use error handler middleware
+app.use(errorHandler);
 
 app.listen(3000, () => {
   console.log("Server is running on port 3000");

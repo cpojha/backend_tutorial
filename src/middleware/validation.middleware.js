@@ -28,3 +28,5 @@ const validateUserData = (req, res, next) => {
     // next is used to pass the control to the next middleware function in the stack. If we do not call next(), the request will be left hanging and the server will not send a response back to the client.
     // so in the above code, if the validation fails, we send a response back to the client with the error message and we do not call next(). If the validation is successful, we call next() to pass the control
 }
+
+export default validateUserData;
